@@ -1,0 +1,34 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.2, pytest-9.2.0, pluggy-1.7.0 -- /workspaces/Test_Lab14/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspaces/Test_Lab14
+configfile: pyproject.toml
+collecting ... collected 0 items / 1 error
+
+==================================== ERRORS ====================================
+____________ ERROR collecting tests_ai_code_only/test_validators.py ____________
+venv/lib/python3.14/site-packages/_pytest/python.py:528: in importtestmodule
+    mod = import_path(
+venv/lib/python3.14/site-packages/_pytest/pathlib.py:616: in import_path
+    mod = _import_module_using_spec(module_name, path, insert_modules=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv/lib/python3.14/site-packages/_pytest/pathlib.py:759: in _import_module_using_spec
+    spec.loader.exec_module(mod)  # type: ignore[union-attr]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv/lib/python3.14/site-packages/_pytest/assertion/rewrite.py:176: in exec_module
+    source_hash, co = _rewrite_test(fn, self.config)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv/lib/python3.14/site-packages/_pytest/assertion/rewrite.py:339: in _rewrite_test
+    tree = ast.parse(source, filename=strfn)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/codespace/.python/current/lib/python3.14/ast.py:46: in parse
+    return compile(source, filename, mode, flags,
+E     File "/workspaces/Test_Lab14/tests_ai_code_only/test_validators.py", line 7
+E       assert validators.is_valid_email(email) is False
+E       ^^^^^^
+E   IndentationError: expected an indented block after function definition on line 6
+=========================== short test summary info ============================
+ERROR tests_ai_code_only/test_validators.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+=============================== 1 error in 0.24s ===============================
+Pytest exit code: 2

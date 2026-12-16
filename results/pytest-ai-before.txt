@@ -1,0 +1,114 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.2, pytest-9.2.0, pluggy-1.7.0 -- /workspaces/Test_Lab14/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspaces/Test_Lab14
+configfile: pyproject.toml
+collecting ... collected 18 items
+
+tests_ai/test_validators.py::test_email_specification[user@example.com-True] PASSED [  5%]
+tests_ai/test_validators.py::test_email_specification[a@b.co-True] PASSED [ 11%]
+tests_ai/test_validators.py::test_email_specification[-False] PASSED     [ 16%]
+tests_ai/test_validators.py::test_email_specification[user.example.com-False] PASSED [ 22%]
+tests_ai/test_validators.py::test_email_specification[user@@example.com-False] FAILED [ 27%]
+tests_ai/test_validators.py::test_email_specification[user@example-False] FAILED [ 33%]
+tests_ai/test_validators.py::test_email_specification[@example.com-False] FAILED [ 38%]
+tests_ai/test_validators.py::test_email_specification[user@test.com-False] PASSED [ 44%]
+tests_ai/test_validators.py::test_email_specification[user@sub.test.com-True] PASSED [ 50%]
+tests_ai/test_validators.py::test_email_specification[a@.com-True] PASSED [ 55%]
+tests_ai/test_validators.py::test_email_specification[A@TEST.COM-True] PASSED [ 61%]
+tests_ai/test_validators.py::test_password_specification[-weak] PASSED   [ 66%]
+tests_ai/test_validators.py::test_password_specification[abc1234-weak] PASSED [ 72%]
+tests_ai/test_validators.py::test_password_specification[abcdefgh-medium] PASSED [ 77%]
+tests_ai/test_validators.py::test_password_specification[12345678-medium] PASSED [ 83%]
+tests_ai/test_validators.py::test_password_specification[!!!!!!!!-medium] PASSED [ 88%]
+tests_ai/test_validators.py::test_password_specification[abcdefg1-strong] PASSED [ 94%]
+tests_ai/test_validators.py::test_password_specification[1234567a-strong] PASSED [100%]
+
+=================================== FAILURES ===================================
+______________ test_email_specification[user@@example.com-False] _______________
+
+email = 'user@@example.com', expected = False
+
+    @pytest.mark.parametrize(
+        ("email", "expected"),
+        [
+            ("user@example.com", True),
+            ("a@b.co", True),
+            ("", False),
+            ("user.example.com", False),
+            ("user@@example.com", False),
+            ("user@example", False),
+            ("@example.com", False),
+            ("user@test.com", False),
+            ("user@sub.test.com", True),
+            ("a@.com", True),
+            ("A@TEST.COM", True),
+        ],
+    )
+    def test_email_specification(email, expected):
+>       assert validators.is_valid_email(email) is expected
+E       AssertionError: assert True is False
+E        +  where True = <function is_valid_email at 0x7624b0756b90>('user@@example.com')
+E        +    where <function is_valid_email at 0x7624b0756b90> = validators.is_valid_email
+
+tests_ai/test_validators.py:22: AssertionError
+_________________ test_email_specification[user@example-False] _________________
+
+email = 'user@example', expected = False
+
+    @pytest.mark.parametrize(
+        ("email", "expected"),
+        [
+            ("user@example.com", True),
+            ("a@b.co", True),
+            ("", False),
+            ("user.example.com", False),
+            ("user@@example.com", False),
+            ("user@example", False),
+            ("@example.com", False),
+            ("user@test.com", False),
+            ("user@sub.test.com", True),
+            ("a@.com", True),
+            ("A@TEST.COM", True),
+        ],
+    )
+    def test_email_specification(email, expected):
+>       assert validators.is_valid_email(email) is expected
+E       AssertionError: assert True is False
+E        +  where True = <function is_valid_email at 0x7624b0756b90>('user@example')
+E        +    where <function is_valid_email at 0x7624b0756b90> = validators.is_valid_email
+
+tests_ai/test_validators.py:22: AssertionError
+_________________ test_email_specification[@example.com-False] _________________
+
+email = '@example.com', expected = False
+
+    @pytest.mark.parametrize(
+        ("email", "expected"),
+        [
+            ("user@example.com", True),
+            ("a@b.co", True),
+            ("", False),
+            ("user.example.com", False),
+            ("user@@example.com", False),
+            ("user@example", False),
+            ("@example.com", False),
+            ("user@test.com", False),
+            ("user@sub.test.com", True),
+            ("a@.com", True),
+            ("A@TEST.COM", True),
+        ],
+    )
+    def test_email_specification(email, expected):
+>       assert validators.is_valid_email(email) is expected
+E       AssertionError: assert True is False
+E        +  where True = <function is_valid_email at 0x7624b0756b90>('@example.com')
+E        +    where <function is_valid_email at 0x7624b0756b90> = validators.is_valid_email
+
+tests_ai/test_validators.py:22: AssertionError
+=========================== short test summary info ============================
+FAILED tests_ai/test_validators.py::test_email_specification[user@@example.com-False]
+FAILED tests_ai/test_validators.py::test_email_specification[user@example-False]
+FAILED tests_ai/test_validators.py::test_email_specification[@example.com-False]
+========================= 3 failed, 15 passed in 0.15s =========================
+Pytest exit code: 1
