@@ -1,0 +1,9 @@
+Data rows: 19
+Row count: expected 20, found 19
+Row 4: invalid email: 'invalid-email'
+Row 5: empty field: country
+Row 5: age outside range: 120.0
+Row 7: age is not numeric
+Rows [2, 3]: duplicate email: user01@example.com
+Issues: 6
+Checker exit code: 1

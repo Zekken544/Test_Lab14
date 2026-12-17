@@ -1,0 +1,3 @@
+Data rows: 20
+Issues: 0
+Checker exit code: 0
