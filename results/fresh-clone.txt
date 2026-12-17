@@ -1,0 +1,232 @@
+Cloning into '/tmp/tmp.j6hzEiK5dV/Lab14'...
+Collecting pytest==9.2.0
+  Using cached pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting iniconfig>=2 (from pytest==9.2.0)
+  Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting packaging>=24 (from pytest==9.2.0)
+  Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.6 (from pytest==9.2.0)
+  Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting pygments>=2.15 (from pytest==9.2.0)
+  Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Using cached pytest-9.2.0-py3-none-any.whl (411 kB)
+Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+Installing collected packages: pygments, pluggy, packaging, iniconfig, pytest
+
+Successfully installed iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pygments-2.21.0 pytest-9.2.0
+
+[notice] A new release of pip is available: 25.3 -> 26.3.1
+[notice] To update, run: /tmp/tmp.j6hzEiK5dV/Lab14/venv/bin/python -m pip install --upgrade pip
+============================= test session starts ==============================
+platform linux -- Python 3.14.2, pytest-9.2.0, pluggy-1.7.0 -- /tmp/tmp.j6hzEiK5dV/Lab14/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /tmp/tmp.j6hzEiK5dV/Lab14
+configfile: pyproject.toml
+testpaths: tests_ai, test_check_staff.py
+collecting ... collected 37 items
+
+tests_ai/test_validators.py::test_email_specification[user@example.com-True] PASSED [  2%]
+tests_ai/test_validators.py::test_email_specification[a@b.co-True] PASSED [  5%]
+tests_ai/test_validators.py::test_email_specification[-False] PASSED     [  8%]
+tests_ai/test_validators.py::test_email_specification[user.example.com-False] PASSED [ 10%]
+tests_ai/test_validators.py::test_email_specification[user@@example.com-False] PASSED [ 13%]
+tests_ai/test_validators.py::test_email_specification[user@example-False] PASSED [ 16%]
+tests_ai/test_validators.py::test_email_specification[@example.com-False] PASSED [ 18%]
+tests_ai/test_validators.py::test_email_specification[user@test.com-False] PASSED [ 21%]
+tests_ai/test_validators.py::test_email_specification[user@sub.test.com-True] PASSED [ 24%]
+tests_ai/test_validators.py::test_email_specification[a@.com-True] PASSED [ 27%]
+tests_ai/test_validators.py::test_email_specification[A@TEST.COM-True] PASSED [ 29%]
+tests_ai/test_validators.py::test_password_specification[-weak] PASSED   [ 32%]
+tests_ai/test_validators.py::test_password_specification[abc1234-weak] PASSED [ 35%]
+tests_ai/test_validators.py::test_password_specification[abcdefgh-medium] PASSED [ 37%]
+tests_ai/test_validators.py::test_password_specification[12345678-medium] PASSED [ 40%]
+tests_ai/test_validators.py::test_password_specification[!!!!!!!!-medium] PASSED [ 43%]
+tests_ai/test_validators.py::test_password_specification[abcdefg1-strong] PASSED [ 45%]
+tests_ai/test_validators.py::test_password_specification[1234567a-strong] PASSED [ 48%]
+test_check_staff.py::test_u1_exact_duplicate_is_found PASSED             [ 51%]
+test_check_staff.py::test_u1_clean_rows_have_no_duplicates PASSED        [ 54%]
+test_check_staff.py::test_dimension_detects_defect[check_completeness-changes0-C1] PASSED [ 56%]
+test_check_staff.py::test_dimension_detects_defect[check_validity-changes1-V2] PASSED [ 59%]
+test_check_staff.py::test_dimension_detects_defect[check_consistency-changes2-S1] PASSED [ 62%]
+test_check_staff.py::test_dimension_detects_defect[check_timeliness-changes3-T1] PASSED [ 64%]
+test_check_staff.py::test_dimension_accepts_clean_row[check_completeness] PASSED [ 67%]
+test_check_staff.py::test_dimension_accepts_clean_row[check_validity] PASSED [ 70%]
+test_check_staff.py::test_dimension_accepts_clean_row[check_consistency] PASSED [ 72%]
+test_check_staff.py::test_dimension_accepts_clean_row[check_timeliness] PASSED [ 75%]
+test_check_staff.py::test_u2_reused_id_for_different_person PASSED       [ 78%]
+test_check_staff.py::test_accuracy_detects_unknown_unit PASSED           [ 81%]
+test_check_staff.py::test_accuracy_detects_wrong_name PASSED             [ 83%]
+test_check_staff.py::test_accuracy_accepts_reference_match PASSED        [ 86%]
+test_check_staff.py::test_timeliness_accepts_exact_cutoff PASSED         [ 89%]
+test_check_staff.py::test_placeholder_is_completeness_only PASSED        [ 91%]
+test_check_staff.py::test_optional_blank_fields_are_allowed PASSED       [ 94%]
+test_check_staff.py::test_validity_detects_invalid_and_future_dates PASSED [ 97%]
+test_check_staff.py::test_k_anonymity_returns_only_single_combinations PASSED [100%]
+
+============================== 37 passed in 0.08s ==============================
+
+added 3 packages, and audited 4 packages in 1s
+
+found 0 vulnerabilities
+Installing dependencies...
+Switching to root user to install dependencies...
+Get:1 https://packages.microsoft.com/repos/microsoft-ubuntu-noble-prod noble InRelease [3600 B]
+Get:2 https://packages.microsoft.com/repos/microsoft-ubuntu-noble-prod noble/main amd64 Packages [977 kB]
+Hit:3 http://archive.ubuntu.com/ubuntu noble InRelease
+Get:4 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+Get:5 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+Get:6 http://archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+Get:7 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1639 kB]
+Get:8 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1915 kB]
+Get:9 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [1620 kB]
+Fetched 6533 kB in 4s (1807 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+libasound2t64 is already the newest version (1.2.11-1ubuntu0.6).
+libatk-bridge2.0-0t64 is already the newest version (2.52.0-1build1).
+libatk1.0-0t64 is already the newest version (2.52.0-1build1).
+libatspi2.0-0t64 is already the newest version (2.52.0-1build1).
+libcairo2 is already the newest version (1.18.0-3build1).
+libcups2t64 is already the newest version (2.4.7-1.2ubuntu7.17).
+libdbus-1-3 is already the newest version (1.14.10-4ubuntu4.2).
+libdbus-1-3 set to manually installed.
+libdrm2 is already the newest version (2.4.125-1ubuntu0.1~24.04.2).
+libgbm1 is already the newest version (25.2.8-0ubuntu0.24.04.5).
+libglib2.0-0t64 is already the newest version (2.80.0-6ubuntu3.10).
+libnspr4 is already the newest version (2:4.35-1.1build1).
+libnss3 is already the newest version (2:3.98-1ubuntu0.3).
+libpango-1.0-0 is already the newest version (1.52.1+ds-1ubuntu0.24.04.1).
+libpango-1.0-0 set to manually installed.
+libx11-6 is already the newest version (2:1.8.7-1ubuntu0.1).
+libxcb1 is already the newest version (1.15-1ubuntu2).
+libxcomposite1 is already the newest version (1:0.4.5-1build3).
+libxdamage1 is already the newest version (1:1.1.6-1build1).
+libxext6 is already the newest version (2:1.3.4-1build2).
+libxfixes3 is already the newest version (1:6.0.0-2build1).
+libxkbcommon0 is already the newest version (1.6.0-1build1).
+libxrandr2 is already the newest version (2:1.5.2-2build1).
+xvfb is already the newest version (2:21.1.12-1ubuntu1.9).
+fonts-noto-color-emoji is already the newest version (2.047-0ubuntu0.24.04.1).
+fonts-unifont is already the newest version (1:15.1.01-1build1).
+libfontconfig1 is already the newest version (2.15.0-1.1ubuntu2).
+libfreetype6 is already the newest version (2.13.2+dfsg-1ubuntu0.2).
+xfonts-cyrillic is already the newest version (1:1.0.5+nmu1).
+xfonts-scalable is already the newest version (1:1.0.3-1.3).
+fonts-liberation is already the newest version (1:2.1.5-3).
+fonts-ipafont-gothic is already the newest version (00303-21ubuntu1).
+fonts-wqy-zenhei is already the newest version (0.9.45-8).
+fonts-tlwg-loma-otf is already the newest version (1:0.7.3-1).
+fonts-freefont-ttf is already the newest version (20211204+svn4273-2).
+0 upgraded, 0 newly installed, 0 to remove and 165 not upgraded.
+
+Running 3 tests using 1 worker
+
+  ✓  1 [chromium] › tests_pw/login.spec.ts:12:5 › id локатор — demo-v1.html (472ms)
+  ✓  2 [chromium] › tests_pw/login.spec.ts:20:5 › self-healing локатор — demo-v2.html (182ms)
+  ✓  3 [chromium] › tests_pw/login.spec.ts:28:5 › семантик локатор — demo-v1.html (265ms)
+
+  3 passed (2.6s)
+Data rows: 20
+Issues: 0
+
+== Uniqueness ==
+  Мөр 104: U1 яг ижил мөр
+  Мөр 117: U2 ID өөр хүнд давхар олгогдсон
+  Мөр 144: U2 ID өөр хүнд давхар олгогдсон
+  Мөр 165: U1 яг ижил мөр
+  Мөр 227: U1 яг ижил мөр
+  Мөр 238: U2 ID өөр хүнд давхар олгогдсон
+  Мөр 241: U2 ID өөр хүнд давхар олгогдсон
+  Мөр 242: U1 яг ижил мөр
+  Мөр 275: U1 яг ижил мөр
+  Мөр 292: U1 яг ижил мөр
+
+== Completeness ==
+  Мөр 29: C1 шаардлагатай утга дутуу: email
+  Мөр 53: C2 орлуулагч утга: room
+  Мөр 56: C1 шаардлагатай утга дутуу: email
+  Мөр 66: C1 шаардлагатай утга дутуу: email
+  Мөр 69: C1 шаардлагатай утга дутуу: email
+  Мөр 85: C2 орлуулагч утга: ext_phone
+  Мөр 91: C2 орлуулагч утга: room
+  Мөр 94: C2 орлуулагч утга: ext_phone
+  Мөр 105: C1 шаардлагатай утга дутуу: email
+  Мөр 141: C1 шаардлагатай утга дутуу: email
+  Мөр 143: C1 шаардлагатай утга дутуу: email
+  Мөр 152: C2 орлуулагч утга: room
+  Мөр 160: C1 шаардлагатай утга дутуу: email
+  Мөр 199: C2 орлуулагч утга: room
+  Мөр 219: C2 орлуулагч утга: room
+  Мөр 233: C2 орлуулагч утга: ext_phone
+  Мөр 259: C2 орлуулагч утга: room
+
+== Validity ==
+  Мөр 20: V2 буруу формат: email
+  Мөр 46: V6 hire_date as-of огнооноос хойш
+  Мөр 58: V5 буруу огноо: hire_date
+  Мөр 72: V2 буруу формат: email
+  Мөр 97: V2 буруу формат: email
+  Мөр 113: V2 буруу формат: email
+  Мөр 125: V2 буруу формат: email
+  Мөр 147: V5 буруу огноо: hire_date
+  Мөр 151: V2 буруу формат: email
+  Мөр 163: V2 буруу формат: email
+  Мөр 243: V2 буруу формат: email
+  Мөр 270: V2 буруу формат: email
+  Мөр 274: V6 hire_date as-of огнооноос хойш
+  Мөр 295: V5 буруу огноо: hire_date
+
+== Consistency ==
+  Мөр 14: S1 кирилл нэр/зайны зөрчил: firstname
+  Мөр 38: S1 кирилл нэр/зайны зөрчил: firstname
+  Мөр 55: S1 кирилл нэр/зайны зөрчил: lastname
+  Мөр 74: S1 кирилл нэр/зайны зөрчил: firstname
+  Мөр 76: S2 education жагсаалтаас гадуур
+  Мөр 99: S1 кирилл нэр/зайны зөрчил: firstname
+  Мөр 100: S1 кирилл нэр/зайны зөрчил: firstname
+  Мөр 102: S1 кирилл нэр/зайны зөрчил: lastname
+  Мөр 118: S1 кирилл нэр/зайны зөрчил: firstname
+  Мөр 122: S2 education жагсаалтаас гадуур
+  Мөр 130: S2 education жагсаалтаас гадуур
+  Мөр 172: S1 кирилл нэр/зайны зөрчил: firstname
+  Мөр 182: S2 education жагсаалтаас гадуур
+  Мөр 186: S1 кирилл нэр/зайны зөрчил: lastname
+  Мөр 218: S1 кирилл нэр/зайны зөрчил: lastname
+  Мөр 225: S2 education жагсаалтаас гадуур
+  Мөр 229: S2 education жагсаалтаас гадуур
+  Мөр 262: S1 кирилл нэр/зайны зөрчил: firstname
+  Мөр 288: S1 кирилл нэр/зайны зөрчил: lastname
+
+== Accuracy ==
+  Мөр 36: A2 unit_name лавлахтай таарахгүй
+  Мөр 121: A2 unit_name лавлахтай таарахгүй
+  Мөр 149: A2 unit_name лавлахтай таарахгүй
+  Мөр 194: A2 unit_name лавлахтай таарахгүй
+  Мөр 231: A2 unit_name лавлахтай таарахгүй
+
+== Timeliness ==
+  Мөр 16: T1 updated_at хоёр жилээс хуучин
+  Мөр 21: T1 updated_at хоёр жилээс хуучин
+  Мөр 30: T1 updated_at хоёр жилээс хуучин
+  Мөр 191: T1 updated_at хоёр жилээс хуучин
+  Мөр 192: T1 updated_at хоёр жилээс хуучин
+  Мөр 256: T1 updated_at хоёр жилээс хуучин
+  Мөр 261: T1 updated_at хоёр жилээс хуучин
+  Мөр 282: T1 updated_at хоёр жилээс хуучин
+
+ДҮГНЭЛТ (нийт 296 мөр)
+Хэмжүүр         Зөрчилтэй мөр     Оноо
+Uniqueness                 10    96.6%
+Completeness               17    94.3%
+Validity                   14    95.3%
+Consistency                19    93.6%
+Accuracy                    5    98.3%
+Timeliness                  8    97.3%
+
+k-anonymity (unit_id, job_title, education): ганц таарах (k=1) мөр — 61
+Fresh-clone exit code: 0
